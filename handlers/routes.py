@@ -239,6 +239,7 @@ async def on_brawl_67(callback: CallbackQuery):
                                       '• Элитный абонемент By 1 - 1199 руб - 45 BYN \n'
                                       'Элитный абонемент By 2 - 1999 руб - 80 BYN \n'
                                       'Элитный абонемент By 3 - 3599 руб - 137 BYN \n'
+                                      'Элитный абонемент By 4 - ??? \n'
                                       '\n'
                                       '• 250 SimCash - 1199 руб - 45 BYN\n'
                                         '550 SimCash - 2199 руб - 82 BYN\n'
@@ -374,6 +375,20 @@ async def on_brawl_stars(callback: CallbackQuery):
     )
     await callback.answer()
 
+@router.callback_query(lambda c: c.data == "gta5")
+async def on_brawl_stars(callback: CallbackQuery):
+    await callback.message.edit_media(
+        media=InputMediaPhoto(media=FSInputFile("Images/gta5.jpg"),
+                              caption='''
+В стим подарком - 8999 руб - 340 byn
+Ключ - 3999 руб - 160 byn
+                              ''',
+                              parse_mode="HTML"
+                              ),
+        reply_markup=backward_inline_keyboard()
+    )
+    await callback.answer()
+
 @router.callback_query(lambda c: c.data == "butcher_hero")
 async def on_butcher_hero(callback: CallbackQuery):
     await callback.message.edit_media(
@@ -411,7 +426,7 @@ async def on_tiktok(callback: CallbackQuery):
         media=InputMediaPhoto(media=FSInputFile("Images/tiktok.jpg"),
                               caption="""
 Валюта:
-• 70 монет - 799 руб - 31 BYN
+• 70 монет - 899 руб - 35 BYN
 • 330 монет - 1599 руб - 61 BYN
 • 660 монет - 2799 руб - 106 BYN
 • 1321 монет - 4999 руб - 188 BYN
@@ -495,6 +510,21 @@ async def on_gpt(callback: CallbackQuery):
 • 1 месяц VPN - 1199 руб - 50 BYN - 18 $
 
 <blockquote>Более скоростные тарифы, длительнее, больше стран в VIP ВЕРСИИ - подробнее лс</blockquote>
+""",
+                              parse_mode="HTML"
+                              ),
+        reply_markup=backward_inline_keyboard()
+    )
+    await callback.answer()
+
+@router.callback_query(lambda c: c.data == "design")
+async def on_gpt(callback: CallbackQuery):
+    await callback.message.edit_media(
+        media=InputMediaPhoto(media=FSInputFile("Images/design.png"),
+                              caption="""
+Графический дизайн - <b>Превью, любые картинки, GFX</b>
+Цена от 4099 руб / 150 byn
+Все индивидуально
 """,
                               parse_mode="HTML"
                               ),
